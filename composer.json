@@ -12,5 +12,54 @@
             "email": "ethan.bardy@etudiant.univ-reims.fr"
         }
     ],
-    "require": {}
+    "require": {
+        "php":">=8.3",
+        "ext-pdo": "*",
+        "behat/gherkin": "~4.12.0",
+      "ext-ctype": "*"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "codeception/codeception": "^4.1",
+        "codeception/module-phpbrowser": "^1",
+        "codeception/module-asserts": "^1",
+        "codeception/module-db": "^1",
+        "ext-dom": "*",
+        "ext-libxml": "*"
+    },
+    "scripts": {
+        "start:linux":[
+            "Composer\\Config::disableProcessTimeout",
+            "bin/run-server.sh"
+        ],
+        "test:cs": [
+            "php vendor/bin/php-cs-fixer fix --dry-run"
+        ],
+        "fix:cs": [
+            "php vendor/bin/php-cs-fixer fix"
+        ],
+        "start:windows": [
+            "Composer\\Config::disableProcessTimeout",
+            "bin/run-server.bat"
+        ],
+        "start": "@start:linux",
+        "test:crud": [
+            "php vendor/bin/codecept run Crud"
+        ],
+        "test:codecept":[
+            "php vendor/bin/codecept clean",
+            "php vendor/bin/codecept run"
+        ],
+        "test": [
+            "@test:cs",
+            "@test:codecept"
+        ],
+        "test:browse": [
+            "php vendor/bin/codecept clean",
+            "php vendor/bin/codecept run Browse"
+        ],
+        "test:form": [
+            "php vendor/bin/codecept run Form"
+        ]
+    }
 }
