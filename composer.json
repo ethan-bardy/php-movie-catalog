@@ -1,0 +1,16 @@
+{
+    "name": "bard0053/sae2-01",
+    "description": "Développement d'une application sur les films",
+    "autoload": {
+        "psr-4": {
+            "Bard0053\\Sae201\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Ethan Bardy",
+            "email": "ethan.bardy@etudiant.univ-reims.fr"
+        }
+    ],
+    "require": {}
+}
