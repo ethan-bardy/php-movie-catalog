@@ -19,6 +19,7 @@ class PeopleCollection
                 ORDER BY name
                 SQL
         );
+
         $stmt->execute();
         $stmt->setFetchMode(PDO::FETCH_CLASS, People::class);
         return $stmt->fetchAll();
