@@ -6,6 +6,7 @@ namespace Entity;
 
 use Entity\Exception\EntityNotFoundException;
 use Database\MyPdo;
+use PDO;
 
 class People
 {
@@ -71,7 +72,6 @@ class People
     {
         $this->deathday = $deathday;
     }
-
     public function setName(string $name): void
     {
         $this->name = $name;
