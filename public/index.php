@@ -52,7 +52,7 @@ foreach ($movies as $movie) {
 }
 
 $content .= '</div></main>';
-$content .= '<footer><p>Dernière modification : ' . WebPage::getLastModification() . '</p></footer>';
+$content .= '<footer><p>Derniere modification : ' . WebPage::getLastModification() . '</p></footer>';
 
 $webPage->appendContent($content);
 echo $webPage->toHTML();
