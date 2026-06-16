@@ -41,24 +41,30 @@ $posterUrl = "poster.php?id=" . ($movie->getPosterId() ?? 0) . "&type=movie";
 
 
 $content  = '<header><h1>Films</h1></header>';
-$content .= '<nav><a href="index.php">← Tous les films</a></nav>';
 $content .= <<<HTML
-    <main>
-        <div class="detail-header">
-            <div class="detail-poster">
-                <img src="{$posterUrl}" alt="{$title}">
-            </div>
-            <div class="detail-info">
-                <h2>{$title}</h2>
-                <div class="original-title">{$original}</div>
-                <div class="tagline">{$tagline}</div>
-                <div class="meta">{$date} · {$runtime} min</div>
-                <div class="overview">{$overview}</div>
-            </div>
-        </div>
-        <h3 class="section-title">Acteurs</h3>
-        <div class="cast-list">
-    HTML;
+                <nav>
+                    <a href="index.php">← Tous les films</a>
+                    <a href="edit.php?id={$movieId}">Éditer</a>
+                    <a href="delete.php?id={$movieId}">Supprimer</a>
+                </nav>
+                HTML;
+$content .= <<<HTML
+                <main>
+                    <div class="detail-header">
+                        <div class="detail-poster">
+                            <img src="{$posterUrl}" alt="{$title}">
+                        </div>
+                        <div class="detail-info">
+                            <h2>{$title}</h2>
+                            <div class="original-title">{$original}</div>
+                            <div class="tagline">{$tagline}</div>
+                            <div class="meta">{$date} · {$runtime} min</div>
+                            <div class="overview">{$overview}</div>
+                        </div>
+                    </div>
+                    <h3 class="section-title">Acteurs</h3>
+                    <div class="cast-list">
+                HTML;
 
 $castList = CastCollection::findByMovieId($movieId);
 
@@ -75,14 +81,14 @@ foreach ($castList as $castItem) {
     }
 
     $content .= <<<HTML
-        <a class="cast-item" href="actor.php?id={$peopleId}">
-            <img src="{$avatarUrl}" alt="{$actorName}" loading="lazy">
-            <div class="cast-info">
-                <span class="cast-name">{$actorName}</span>
-                <span class="cast-role">{$role}</span>
-            </div>
-        </a>
-        HTML;
+                    <a class="cast-item" href="actor.php?id={$peopleId}">
+                        <img src="{$avatarUrl}" alt="{$actorName}" loading="lazy">
+                        <div class="cast-info">
+                            <span class="cast-name">{$actorName}</span>
+                            <span class="cast-role">{$role}</span>
+                        </div>
+                    </a>
+                    HTML;
 }
 
 $content .= '</div></main>';

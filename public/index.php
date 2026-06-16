@@ -25,6 +25,7 @@ $webPage = new WebPage('Films');
 $webPage->appendCssUrl('css/styleInd.css');
 
 $content  = '<header><h1>Films</h1></header>';
+$content .= '<div class="actions"><a href="edit.php" class="btn-create">+ Créer un film</a></div>';
 
 $content .= '<nav class="genre-nav">';
 $content .= '<a href="index.php">Tous</a>';

@@ -181,4 +181,74 @@ class Movie
         }
         return $movie;
     }
+
+    public static function create(
+        string $title,
+        string $originalTitle,
+        string $originalLanguage,
+        string $overview,
+        string $releaseDate,
+        int $runtime,
+        ?string $tagline
+    ): Movie {
+        $stmt = MyPdo::getInstance()->prepare(
+            <<<'SQL'
+            INSERT INTO movie
+                (posterId, originalLanguage, originalTitle, overview,
+                 releaseDate, runtime, tagline, title)
+            VALUES
+                (NULL, :originalLanguage, :originalTitle, :overview,
+                 :releaseDate, :runtime, :tagline, :title)
+            SQL
+        );
+        $stmt->execute([
+            ':originalLanguage' => $originalLanguage,
+            ':originalTitle' => $originalTitle,
+            ':overview' => $overview,
+            ':releaseDate' => $releaseDate,
+            ':runtime' => $runtime,
+            ':tagline' => $tagline,
+            ':title' => $title,
+        ]);
+
+        return self::findById((int) MyPdo::getInstance()->lastInsertId());
+    }
+
+    public function update(): void
+    {
+        $stmt = MyPdo::getInstance()->prepare(
+            <<<'SQL'
+            UPDATE movie
+            SET originalLanguage = :originalLanguage,
+                originalTitle = :originalTitle,
+                overview = :overview,
+                releaseDate = :releaseDate,
+                runtime = :runtime,
+                tagline = :tagline,
+                title = :title
+            WHERE id = :id
+            SQL
+        );
+        $stmt->execute([
+            ':originalLanguage' => $this->originalLanguage,
+            ':originalTitle' => $this->originalTitle,
+            ':overview' => $this->overview,
+            ':releaseDate' => $this->releaseDate,
+            ':runtime' => $this->runtime,
+            ':tagline' => $this->tagline,
+            ':title' => $this->title,
+            ':id' => $this->id,
+        ]);
+    }
+
+    public function delete(): void
+    {
+        $stmt = MyPdo::getInstance()->prepare(
+            <<<'SQL'
+            DELETE FROM movie
+            WHERE id = :id
+            SQL
+        );
+        $stmt->execute([':id' => $this->id]);
+    }
 }
