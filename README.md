@@ -1,9 +1,11 @@
 # SAÉ 2.01 - Développement d’une application
 
+Projet réalisé dans le cadre des études en BUT informatique pour la fin de première année.
+
 ## Membre du binome : 
 
-- HAZRD-FUSELIER Lenny | haza0007
-- BARDY Ethan | bard0053 (utilisateur tathan51 & bard0053 sur gitlab )
+- HAZRD-FUSELIER Lenny | zenorese
+- BARDY Ethan | ethan-bardy
 
 ## Prérequis
 
@@ -16,8 +18,8 @@
 ### 1. Cloner le dépôt
 
 ```bash
-git clone https://iut-info.univ-reims.fr/gitlab/bard0053/sae2-01.git
-cd sae2-01
+git clone https://github.com/ethan-bardy/php-movie-catalog.git
+cd  php-movie-catalog
 ```
 
 ### 2. Installer les dépendances
@@ -83,7 +85,7 @@ L'application propose les fonctionnalités suivantes :
 ## Structure du projet
 
 ```
-sae2-01/
+php-movie-catalog/
 ├── bin/              Scripts de lancement (Windows et Linux)
 ├── public/           Racine web (pages PHP, CSS, images)
 │   ├── css/          Feuilles de style
